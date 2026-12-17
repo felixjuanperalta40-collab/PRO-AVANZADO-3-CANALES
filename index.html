@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
+<title>TV ECUADOR PRO</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="pulse"></span><div><b>TV ECUADOR PRO</b><small>Televisión ecuatoriana · reproductor interno</small></div></div>
+  <button id="scan" class="btn outline">↻ Buscar<br>señales</button>
+</header>
+<main>
+  <section class="player card">
+    <div class="screen"><video id="video" controls playsinline poster="assets/poster.svg"></video><div id="placeholder" class="placeholder"><div class="play">▶</div><b>TV ECUADOR PRO</b><small>Selecciona un canal para reproducir</small></div></div>
+    <h2 id="playingTitle">Selecciona un canal</h2>
+    <p id="playingStatus">Reproductor interno · listo</p>
+    <div class="actions"><button id="retry" class="btn outline">Reintentar / siguiente fuente</button><button id="fullscreen" class="btn outline">⛶</button></div>
+    <div class="source-line" id="sourceLine">Sin fuente seleccionada</div>
+  </section>
+
+  <section class="tools">
+    <input id="search" type="search" placeholder="Buscar canal...">
+    <label class="btn outline import">Importar M3U<input id="m3u" type="file" accept=".m3u,.m3u8,.txt"></label>
+    <button class="btn outline" id="showAdd">＋ Agregar señal</button>
+  </section>
+
+  <section class="status card">
+    <div><b>Buscador de señales</b><small id="scanStatus">Busca en el catálogo y revisa las fuentes guardadas.</small></div>
+    <span class="count" id="total">0 canales</span>
+  </section>
+
+  <section id="addPanel" class="card add-panel" hidden>
+    <h3>Agregar canal y sus fuentes</h3>
+    <form id="addForm">
+      <input id="newName" required placeholder="Nombre del canal">
+      <select id="newCategory"><option>Nacionales</option><option>Noticias</option><option>Deportes</option><option>Entretenimiento</option><option>Internacionales</option></select>
+      <textarea id="newUrls" required placeholder="Pega una URL autorizada por línea (M3U8/MP4)"></textarea>
+      <button class="btn primary">Guardar canal</button>
+    </form>
+  </section>
+
+  <section class="channels">
+    <div class="heading"><h2>Canales</h2><span id="shown">0 canales</span></div>
+    <nav id="filters">
+      <button class="filter active" data-filter="Todos">Todos</button>
+      <button class="filter" data-filter="Nacionales">Ecuador</button>
+      <button class="filter" data-filter="Noticias">Noticias</button>
+      <button class="filter" data-filter="Deportes">Deportes</button>
+      <button class="filter" data-filter="Favoritos">♥ Favoritos</button>
+    </nav>
+    <div id="channelList" class="grid"></div>
+    <div id="empty" class="empty" hidden>No hay canales en esta búsqueda. Importa una lista M3U o agrega una señal autorizada.</div>
+  </section>
+  <footer>TV ECUADOR PRO · Utiliza fuentes de transmisión que tengas autorización para reproducir.</footer>
+</main>
+<div id="toast" class="toast"></div>
+</body></html>
